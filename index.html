@@ -13,8 +13,8 @@
       --bb-text: #0f172a;
       --bb-muted: #475569;
       --bb-yellow: #fef08a;
-      --bb-pink: #fbcfe8;
       --bb-cyan: #bae6fd;
+      --bb-pink: #fbcfe8;
       --passage-size: 16px;
     }
 
@@ -80,9 +80,15 @@
       background: none; border: none; display: flex; flex-direction: column;
       align-items: center; gap: 3px; cursor: pointer; color: #1e293b;
       font-size: 11.5px; font-weight: 600; padding: 4px 8px; border-radius: 6px;
+      position: relative;
     }
-    .bb-tool-btn:hover { background: #f1f5f9; color: var(--bb-blue); }
+    .bb-tool-btn:hover, .bb-tool-btn.active { background: #eff6ff; color: var(--bb-blue); }
     .bb-tool-btn svg { width: 18px; height: 18px; }
+    .bb-badge-count {
+      position: absolute; top: 1px; right: 12px; background: var(--bb-blue);
+      color: #ffffff; font-size: 10px; font-weight: 700; min-width: 16px; height: 16px;
+      border-radius: 999px; display: none; align-items: center; justify-content: center; padding: 0 4px;
+    }
 
     /* Subheader */
     .bb-pane-headers {
@@ -120,9 +126,9 @@
 
     .bb-left-pane {
       width: 50%; min-width: 300px; max-width: 75%; height: 100%; overflow-y: auto;
-      padding: 24px 34px 60px 34px; background: #ffffff;
+      padding: 24px 34px 70px 34px; background: #ffffff;
       font-family: Georgia, "Times New Roman", Times, serif;
-      font-size: var(--passage-size); line-height: 1.7;
+      font-size: var(--passage-size); line-height: 1.72;
     }
 
     .bb-prompt-context {
@@ -142,11 +148,25 @@
 
     .bb-passage-body p { margin-bottom: 18px; text-indent: 2em; }
 
-    /* Highlights & Notes */
-    mark.hl-yellow { background-color: var(--bb-yellow); padding: 1px 0; border-radius: 2px; }
-    mark.hl-pink { background-color: var(--bb-pink); padding: 1px 0; border-radius: 2px; }
-    mark.hl-cyan { background-color: var(--bb-cyan); padding: 1px 0; border-radius: 2px; }
-    mark[data-note] { border-bottom: 2px solid #0f172a; cursor: pointer; }
+    /* Authentic Bluebook Highlights & Underlines */
+    mark.bb-hl {
+      color: inherit;
+      padding: 1px 0;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: filter 0.12s;
+    }
+    mark.bb-hl:hover { filter: brightness(0.95); }
+    mark.bb-hl[data-color="yellow"] { background-color: var(--bb-yellow); }
+    mark.bb-hl[data-color="cyan"] { background-color: var(--bb-cyan); }
+    mark.bb-hl[data-color="pink"] { background-color: var(--bb-pink); }
+    mark.bb-hl[data-color="underline"] {
+      background-color: transparent;
+      border-bottom: 2px solid #1e3a8a;
+    }
+    mark.bb-hl.has-note {
+      border-bottom: 2px dashed #0f172a;
+    }
 
     /* Resizer */
     .bb-resizer {
@@ -192,21 +212,104 @@
     }
     .bb-btn-primary:hover { background: var(--bb-blue-hover); }
 
-    /* Highlight Floating Bar */
-    #highlightPopover {
-      position: fixed; display: none; background: #1e293b; color: #ffffff;
-      padding: 6px 8px; border-radius: 8px; box-shadow: 0 8px 20px rgba(0,0,0,0.25);
-      z-index: 1000; align-items: center; gap: 6px;
+    /* Authentic White Bluebook Floating Highlight & Note Toolbar */
+    #bbAnnotationBar {
+      position: fixed;
+      display: none;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 5px 10px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.16);
+      z-index: 1200;
+      align-items: center;
+      gap: 7px;
     }
-    .hl-swatch { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #ffffff; cursor: pointer; }
-    .hl-swatch.yellow { background: var(--bb-yellow); }
-    .hl-swatch.pink { background: var(--bb-pink); }
-    .hl-swatch.cyan { background: var(--bb-cyan); }
-    .hl-action {
-      background: #334155; color: #ffffff; border: none; border-radius: 4px;
-      padding: 3px 8px; font-size: 11.5px; font-weight: 600; cursor: pointer;
+
+    .bb-swatch {
+      width: 22px; height: 22px; border-radius: 50%;
+      border: 1.5px solid #94a3b8; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.1s, border-color 0.1s;
     }
-    .hl-action:hover { background: #475569; }
+    .bb-swatch:hover { transform: scale(1.1); border-color: #0f172a; }
+    .bb-swatch.active { border: 2px solid #0f172a; }
+    .bb-swatch.yellow { background: var(--bb-yellow); }
+    .bb-swatch.cyan { background: var(--bb-cyan); }
+    .bb-swatch.pink { background: var(--bb-pink); }
+    .bb-swatch.underline {
+      background: #ffffff; font-family: Georgia, serif; font-weight: 700;
+      font-size: 12px; text-decoration: underline; color: #0f172a;
+    }
+
+    .bb-bar-divider { width: 1px; height: 18px; background: #e2e8f0; }
+
+    .bb-bar-icon-btn {
+      background: none; border: none; border-radius: 999px;
+      padding: 4px 8px; font-size: 12px; font-weight: 600;
+      color: #1e293b; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .bb-bar-icon-btn:hover { background: #f1f5f9; color: var(--bb-blue); }
+    .bb-bar-icon-btn.delete:hover { background: #fef2f2; color: #dc2626; }
+
+    /* Inline Bluebook Sticky Note Popover */
+    #bbInlineNoteCard {
+      position: fixed;
+      display: none;
+      width: 290px;
+      background: #fffbeb;
+      border: 1px solid #f59e0b;
+      border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.18);
+      padding: 10px 12px;
+      z-index: 1250;
+    }
+    #bbInlineNoteCard textarea {
+      width: 100%; border: 1px solid #fcd34d; background: #ffffff;
+      border-radius: 5px; padding: 7px 9px; font-family: inherit;
+      font-size: 13px; line-height: 1.45; resize: none; outline: none; margin-top: 6px;
+    }
+
+    /* Bluebook Right-Side Slide-Over Drawer for Highlights & Notes */
+    .bb-drawer {
+      position: fixed;
+      top: 68px;
+      right: 0;
+      bottom: 54px;
+      width: 360px;
+      max-width: 92vw;
+      background: #ffffff;
+      border-left: 1px solid var(--bb-border);
+      box-shadow: -8px 0 24px rgba(15, 23, 42, 0.12);
+      z-index: 1400;
+      display: none;
+      flex-direction: column;
+    }
+    .bb-drawer.open { display: flex; }
+    .bb-drawer-header {
+      padding: 14px 18px; border-bottom: 1px solid var(--bb-border);
+      display: flex; justify-content: space-between; align-items: center;
+      font-weight: 700; font-size: 14.5px; background: #f8fafc;
+    }
+    .bb-drawer-body {
+      flex: 1; overflow-y: auto; padding: 14px 16px;
+    }
+    .bb-note-card {
+      border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px;
+      margin-bottom: 12px; background: #ffffff;
+    }
+    .bb-note-quote {
+      font-family: Georgia, serif; font-size: 13.5px; line-height: 1.5;
+      padding: 5px 8px; border-radius: 4px; margin-bottom: 8px; color: #0f172a;
+    }
+    .bb-note-card textarea {
+      width: 100%; border: 1px solid #cbd5e1; border-radius: 5px;
+      padding: 6px 8px; font-family: inherit; font-size: 12.5px;
+      resize: vertical; min-height: 54px; margin-bottom: 8px;
+    }
+    .bb-note-card-actions {
+      display: flex; justify-content: space-between; align-items: center; font-size: 12px;
+    }
 
     /* Modals */
     .bb-modal-backdrop {
@@ -282,7 +385,8 @@
 
     <!-- Right Tools -->
     <div class="bb-tools">
-      <button type="button" class="bb-tool-btn" onclick="openNotesModal()">
+      <button type="button" class="bb-tool-btn" id="notesDrawerToggleBtn" onclick="toggleNotesDrawer()">
+        <span class="bb-badge-count" id="hlCountBadge">0</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
         </svg>
@@ -306,7 +410,7 @@
         <div class="bb-dropdown-menu" id="moreDropdown">
           <button type="button" class="bb-dropdown-item" onclick="openEditPrompt()">Edit / Paste Custom Prompt</button>
           <button type="button" class="bb-dropdown-item" id="fontSizeCycleBtn" onclick="cycleFontSize()">Text Size: Normal</button>
-          <button type="button" class="bb-dropdown-item" onclick="clearHighlights()">Clear All Highlights</button>
+          <button type="button" class="bb-dropdown-item" onclick="clearAllHighlights()">Clear All Highlights</button>
           <button type="button" class="bb-dropdown-item" onclick="clearEssay()" style="color:#dc2626;">Clear Essay Draft</button>
         </div>
       </div>
@@ -316,7 +420,7 @@
   <!-- Subheader -->
   <div class="bb-pane-headers">
     <div class="bb-pane-head-left" id="leftHead">
-      <span>Passage & Prompt (Select text to highlight)</span>
+      <span>Passage & Prompt (Select text to highlight or add a note)</span>
       <button type="button" class="bb-inline-edit-btn" onclick="openEditPrompt()">✎ Edit Prompt</button>
     </div>
     <div class="bb-pane-head-right">
@@ -335,7 +439,7 @@
 
   <!-- Workspace -->
   <main class="bb-workspace" id="workspace">
-    <!-- Left Passage Pane (Pre-populated in HTML so it never renders blank) -->
+    <!-- Left Passage Pane -->
     <section class="bb-left-pane" id="leftPane">
       <div class="bb-prompt-context" id="promptContextDisplay">On April 14, 1865—just days after the surrender of Confederate General Robert E. Lee effectively ended the American Civil War—Reverend Henry Ward Beecher, a prominent Northern abolitionist and minister, delivered a speech at Fort Sumter, South Carolina, where the first shots of the war had been fired four years earlier. Read the passage carefully. Write an essay that analyzes the rhetorical choices Beecher makes to convey his message about the meaning of the Union victory and the path forward for the nation.</div>
 
@@ -393,13 +497,48 @@
     </div>
   </footer>
 
-  <!-- Highlight Popover -->
-  <div id="highlightPopover">
-    <button type="button" class="hl-swatch yellow" onclick="applyHighlight('yellow')" title="Highlight Yellow"></button>
-    <button type="button" class="hl-swatch pink" onclick="applyHighlight('pink')" title="Highlight Pink"></button>
-    <button type="button" class="hl-swatch cyan" onclick="applyHighlight('cyan')" title="Highlight Blue"></button>
-    <button type="button" class="hl-action" onclick="addMarginNote()">+ Note</button>
+  <!-- Authentic Bluebook Floating Annotation Bar -->
+  <div id="bbAnnotationBar">
+    <button type="button" class="bb-swatch yellow" onclick="handleSwatchClick('yellow')" title="Highlight Yellow"></button>
+    <button type="button" class="bb-swatch cyan" onclick="handleSwatchClick('cyan')" title="Highlight Blue"></button>
+    <button type="button" class="bb-swatch pink" onclick="handleSwatchClick('pink')" title="Highlight Pink"></button>
+    <button type="button" class="bb-swatch underline" onclick="handleSwatchClick('underline')" title="Underline">U</button>
+    <div class="bb-bar-divider"></div>
+    <button type="button" class="bb-bar-icon-btn" onclick="openInlineNoteEditor()">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+      </svg>
+      <span>Note</span>
+    </button>
+    <button type="button" class="bb-bar-icon-btn delete" id="removeHighlightBtn" style="display:none;" onclick="removeActiveHighlight()" title="Remove highlight & note">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6m5 0V4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2"/>
+      </svg>
+      <span>Remove</span>
+    </button>
   </div>
+
+  <!-- Inline Bluebook Sticky Note Popover -->
+  <div id="bbInlineNoteCard">
+    <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; font-weight:700; color:#92400e;">
+      <span>Annotation Note</span>
+      <button type="button" onclick="closeInlineNoteEditor()" style="background:none;border:none;font-size:16px;cursor:pointer;color:#92400e;">×</button>
+    </div>
+    <textarea id="inlineNoteInput" rows="3" placeholder="Type rhetorical analysis note (e.g., contrast of war vs. peace)..."></textarea>
+    <div style="display:flex; justify-content:flex-end; gap:6px; margin-top:8px;">
+      <button type="button" class="bb-pill-btn" onclick="closeInlineNoteEditor()">Cancel</button>
+      <button type="button" class="bb-btn-primary" style="padding:4px 12px; font-size:12px;" onclick="saveInlineNote()">Save Note</button>
+    </div>
+  </div>
+
+  <!-- Bluebook Slide-Over Highlights & Notes Drawer -->
+  <aside class="bb-drawer" id="notesDrawer">
+    <div class="bb-drawer-header">
+      <span>Highlights & Notes</span>
+      <button type="button" class="bb-modal-close" onclick="toggleNotesDrawer(false)">×</button>
+    </div>
+    <div class="bb-drawer-body" id="notesDrawerBody"></div>
+  </aside>
 
   <!-- Directions Modal -->
   <div class="bb-modal-backdrop" id="directionsModal">
@@ -410,7 +549,7 @@
       </div>
       <div class="bb-modal-body">
         <p style="margin-bottom:12px;">Question 2 is a rhetorical analysis question. The suggested writing time for this question is <strong>40 minutes</strong>.</p>
-        <p style="margin-bottom:12px;">Select any text in the passage on the left to highlight it in Yellow, Pink, or Blue, or attach a margin note. Spellcheck and grammar suggestions are disabled to mirror Bluebook.</p>
+        <p style="margin-bottom:12px;">Select any text in the left pane to highlight, underline, or attach a sticky note. Click any existing highlight to change its color, edit its note, or click <strong>Remove</strong> to unhighlight seamlessly.</p>
         <p>Click <strong>Copy Essay for FRQuick</strong> in the bottom right corner when finished.</p>
       </div>
       <div class="bb-modal-footer">
@@ -433,20 +572,6 @@
       </div>
       <div class="bb-modal-footer">
         <button type="button" class="bb-btn-primary" onclick="closeModal('rubricModal')">Close</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Highlights & Notes Modal -->
-  <div class="bb-modal-backdrop" id="notesModal">
-    <div class="bb-modal">
-      <div class="bb-modal-header">
-        <span>Highlights & Margin Notes</span>
-        <button type="button" class="bb-modal-close" onclick="closeModal('notesModal')">×</button>
-      </div>
-      <div class="bb-modal-body" id="notesListContainer"></div>
-      <div class="bb-modal-footer">
-        <button type="button" class="bb-btn-primary" onclick="closeModal('notesModal')">Close</button>
       </div>
     </div>
   </div>
@@ -487,16 +612,19 @@
     const leftHead = document.getElementById("leftHead");
     const essayEditor = document.getElementById("essayEditor");
     const wordCountDisplay = document.getElementById("wordCountDisplay");
-    const popover = document.getElementById("highlightPopover");
+    const annotationBar = document.getElementById("bbAnnotationBar");
+    const inlineNoteCard = document.getElementById("bbInlineNoteCard");
+    const removeHighlightBtn = document.getElementById("removeHighlightBtn");
+
     let savedRange = null;
+    let activeMark = null;
+    let hlCounter = 1;
 
     // Load saved state if present
     try {
       const savedCtx = localStorage.getItem("bb_prompt_context");
       const savedPas = localStorage.getItem("bb_prompt_passage");
-      if (savedCtx && savedPas) {
-        renderPromptHTML(savedCtx, savedPas);
-      }
+      if (savedCtx && savedPas) renderPromptHTML(savedCtx, savedPas);
       const savedDraft = localStorage.getItem("bb_essay_draft");
       if (savedDraft) {
         essayEditor.value = savedDraft;
@@ -510,6 +638,7 @@
       document.getElementById("passageDisplay").innerHTML = paras
         .map(p => `<p>${p.trim().replace(/\n/g, " ")}</p>`)
         .join("");
+      syncHighlightsUI();
     }
 
     // Word count & auto-save
@@ -578,74 +707,280 @@
       renderTimer();
     }
 
-    // Highlight + Margin Note Popover
-    leftPane.addEventListener("mouseup", function () {
-      const sel = window.getSelection();
-      if (!sel || sel.isCollapsed || !sel.toString().trim()) {
-        popover.style.display = "none";
-        return;
-      }
-      const range = sel.getRangeAt(0);
-      if (!leftPane.contains(range.commonAncestorContainer)) {
-        popover.style.display = "none";
-        return;
-      }
-      savedRange = range.cloneRange();
-      const rect = range.getBoundingClientRect();
-      popover.style.display = "flex";
-      popover.style.top = Math.max(10, rect.top - 42) + "px";
-      popover.style.left = Math.max(10, rect.left + rect.width / 2 - 70) + "px";
-    });
+    // --- BLUEBOOK HIGHLIGHTS & NOTES ENGINE ---
 
-    function applyHighlight(color, noteText) {
-      if (!savedRange) return;
-      const mark = document.createElement("mark");
-      mark.className = "hl-" + color;
-      if (noteText) {
-        mark.setAttribute("data-note", noteText);
-        mark.title = "Note: " + noteText;
-      }
-      try {
-        savedRange.surroundContents(mark);
-      } catch (err) {
-        const frag = savedRange.extractContents();
-        mark.appendChild(frag);
-        savedRange.insertNode(mark);
-      }
-      window.getSelection().removeAllRanges();
-      popover.style.display = "none";
+    function positionBarNearRect(rect) {
+      annotationBar.style.display = "flex";
+      const barWidth = annotationBar.offsetWidth || 230;
+      const leftPos = Math.min(window.innerWidth - barWidth - 12, Math.max(12, rect.left + rect.width / 2 - barWidth / 2));
+      const topPos = rect.top > 115 ? rect.top - 44 : rect.bottom + 8;
+      annotationBar.style.left = leftPos + "px";
+      annotationBar.style.top = topPos + "px";
+    }
+
+    function hideAnnotationControls() {
+      annotationBar.style.display = "none";
+      inlineNoteCard.style.display = "none";
+      activeMark = null;
       savedRange = null;
     }
 
-    function addMarginNote() {
-      const note = prompt("Enter a note for this highlighted text:");
-      if (note && note.trim()) {
-        applyHighlight("yellow", note.trim());
-        showToast("Highlight & note saved.");
-      } else {
-        popover.style.display = "none";
+    // Selecting new text in leftPane
+    leftPane.addEventListener("mouseup", function (e) {
+      if (e.target.closest("#bbAnnotationBar") || e.target.closest("#bbInlineNoteCard")) return;
+      const sel = window.getSelection();
+      if (!sel || sel.isCollapsed || !sel.toString().trim()) {
+        if (!e.target.closest("mark.bb-hl")) {
+          hideAnnotationControls();
+        }
+        return;
+      }
+      const range = sel.getRangeAt(0);
+      if (!leftPane.contains(range.commonAncestorContainer)) return;
+
+      activeMark = null;
+      savedRange = range.cloneRange();
+      removeHighlightBtn.style.display = "none";
+      document.querySelectorAll(".bb-swatch").forEach(s => s.classList.remove("active"));
+      positionBarNearRect(range.getBoundingClientRect());
+    });
+
+    // Clicking an existing highlight to change color, add/edit note, or seamlessly unhighlight
+    leftPane.addEventListener("click", function (e) {
+      const mark = e.target.closest("mark.bb-hl");
+      if (!mark) return;
+      const sel = window.getSelection();
+      if (sel && !sel.isCollapsed && sel.toString().trim()) return;
+
+      e.stopPropagation();
+      activeMark = mark;
+      savedRange = null;
+      removeHighlightBtn.style.display = "inline-flex";
+
+      const currentColor = mark.getAttribute("data-color");
+      document.querySelectorAll(".bb-swatch").forEach(s => {
+        s.classList.toggle("active", s.classList.contains(currentColor));
+      });
+      positionBarNearRect(mark.getBoundingClientRect());
+    });
+
+    // Close popovers when clicking outside
+    document.addEventListener("mousedown", function (e) {
+      if (
+        !e.target.closest("#bbAnnotationBar") &&
+        !e.target.closest("#bbInlineNoteCard") &&
+        !e.target.closest("mark.bb-hl") &&
+        !e.target.closest("#leftPane")
+      ) {
+        hideAnnotationControls();
+      }
+    });
+
+    // Unwrap a single <mark> node cleanly and merge adjacent text nodes
+    function unwrapMarkElement(mark) {
+      const parent = mark.parentNode;
+      if (!parent) return;
+      while (mark.firstChild) {
+        parent.insertBefore(mark.firstChild, mark);
+      }
+      parent.removeChild(mark);
+      parent.normalize();
+    }
+
+    // Unwrap any existing highlights inside a newly selected range so overlapping highlights never nest weirdly
+    function cleanOverlappingMarksInRange(range) {
+      const container = range.commonAncestorContainer.nodeType === 1
+        ? range.commonAncestorContainer
+        : range.commonAncestorContainer.parentNode;
+      if (!container) return;
+      const marks = Array.from(container.querySelectorAll("mark.bb-hl"));
+      marks.forEach(m => {
+        if (range.intersectsNode(m)) {
+          unwrapMarkElement(m);
+        }
+      });
+    }
+
+    function createHighlightFromSelection(color) {
+      if (!savedRange) return null;
+      const selectedText = savedRange.toString();
+      if (!selectedText.trim()) return null;
+
+      cleanOverlappingMarksInRange(savedRange);
+
+      const mark = document.createElement("mark");
+      mark.className = "bb-hl";
+      mark.setAttribute("data-color", color);
+      mark.setAttribute("data-id", "hl-" + (hlCounter++));
+
+      const fragment = savedRange.extractContents();
+      // Strip any inner mark tags inside extracted fragment
+      fragment.querySelectorAll("mark.bb-hl").forEach(inner => unwrapMarkElement(inner));
+      mark.appendChild(fragment);
+      savedRange.insertNode(mark);
+      mark.parentNode.normalize();
+
+      window.getSelection().removeAllRanges();
+      savedRange = null;
+      activeMark = mark;
+      removeHighlightBtn.style.display = "inline-flex";
+      syncHighlightsUI();
+      return mark;
+    }
+
+    function handleSwatchClick(color) {
+      if (activeMark) {
+        // Clicking the exact same color unhighlights seamlessly (toggle behavior)
+        if (activeMark.getAttribute("data-color") === color && !activeMark.getAttribute("data-note")) {
+          unwrapMarkElement(activeMark);
+          hideAnnotationControls();
+          syncHighlightsUI();
+          return;
+        }
+        activeMark.setAttribute("data-color", color);
+        document.querySelectorAll(".bb-swatch").forEach(s => {
+          s.classList.toggle("active", s.classList.contains(color));
+        });
+        syncHighlightsUI();
+      } else if (savedRange) {
+        const mark = createHighlightFromSelection(color);
+        if (mark) {
+          document.querySelectorAll(".bb-swatch").forEach(s => {
+            s.classList.toggle("active", s.classList.contains(color));
+          });
+          positionBarNearRect(mark.getBoundingClientRect());
+        }
       }
     }
 
-    function openNotesModal() {
-      const marks = leftPane.querySelectorAll("mark");
-      const box = document.getElementById("notesListContainer");
+    function removeActiveHighlight() {
+      if (!activeMark) return;
+      unwrapMarkElement(activeMark);
+      hideAnnotationControls();
+      syncHighlightsUI();
+    }
+
+    function openInlineNoteEditor() {
+      if (!activeMark && savedRange) {
+        createHighlightFromSelection("yellow");
+      }
+      if (!activeMark) return;
+
+      const rect = activeMark.getBoundingClientRect();
+      inlineNoteCard.style.display = "block";
+      const leftPos = Math.min(window.innerWidth - 305, Math.max(12, rect.left));
+      const topPos = rect.bottom + 10 > window.innerHeight - 150 ? Math.max(70, rect.top - 145) : rect.bottom + 10;
+      inlineNoteCard.style.left = leftPos + "px";
+      inlineNoteCard.style.top = topPos + "px";
+
+      const input = document.getElementById("inlineNoteInput");
+      input.value = activeMark.getAttribute("data-note") || "";
+      input.focus();
+    }
+
+    function closeInlineNoteEditor() {
+      inlineNoteCard.style.display = "none";
+    }
+
+    function saveInlineNote() {
+      if (!activeMark) return;
+      const val = document.getElementById("inlineNoteInput").value.trim();
+      if (val) {
+        activeMark.setAttribute("data-note", val);
+        activeMark.classList.add("has-note");
+        activeMark.title = "Note: " + val;
+      } else {
+        activeMark.removeAttribute("data-note");
+        activeMark.classList.remove("has-note");
+        activeMark.removeAttribute("title");
+      }
+      closeInlineNoteEditor();
+      syncHighlightsUI();
+    }
+
+    function toggleNotesDrawer(forceState) {
+      const drawer = document.getElementById("notesDrawer");
+      const btn = document.getElementById("notesDrawerToggleBtn");
+      const shouldOpen = typeof forceState === "boolean" ? forceState : !drawer.classList.contains("open");
+      drawer.classList.toggle("open", shouldOpen);
+      btn.classList.toggle("active", shouldOpen);
+      if (shouldOpen) syncHighlightsUI();
+    }
+
+    function syncHighlightsUI() {
+      const marks = Array.from(leftPane.querySelectorAll("mark.bb-hl"));
+      const badge = document.getElementById("hlCountBadge");
+      if (marks.length > 0) {
+        badge.style.display = "flex";
+        badge.textContent = marks.length;
+      } else {
+        badge.style.display = "none";
+      }
+
+      const body = document.getElementById("notesDrawerBody");
       if (marks.length === 0) {
-        box.innerHTML = '<p style="color:#64748b;">No highlights or notes yet. Select any text in the passage on the left to highlight it or add a note.</p>';
-      } else {
-        box.innerHTML = Array.from(marks).map(function (m, i) {
-          const note = m.getAttribute("data-note");
-          return '<div style="padding:10px;border:1px solid #e2e8f0;border-radius:6px;margin-bottom:10px;">' +
-            '<div style="font-size:12px;color:#64748b;margin-bottom:4px;">Highlight #' + (i + 1) + '</div>' +
-            '<div style="font-family:Georgia,serif;background:#fef9c3;padding:4px 6px;border-radius:3px;">"' + m.textContent + '"</div>' +
-            (note ? '<div style="margin-top:6px;font-weight:600;color:#0f172a;">Note: ' + note + '</div>' : '') +
-            '</div>';
-        }).join("");
+        body.innerHTML = '<p style="color:#64748b;font-size:13.5px;line-height:1.5;">No highlights or notes yet. Select any phrase in the passage on the left to highlight it or attach a note.</p>';
+        return;
       }
-      openModal("notesModal");
+
+      const bgMap = { yellow: "#fef08a", cyan: "#bae6fd", pink: "#fbcfe8", underline: "#f1f5f9" };
+      body.innerHTML = marks.map((m, idx) => {
+        const id = m.getAttribute("data-id");
+        const color = m.getAttribute("data-color") || "yellow";
+        const note = m.getAttribute("data-note") || "";
+        const quoteBg = bgMap[color] || "#fef08a";
+        const borderBottom = color === "underline" ? "border-bottom:2px solid #1e3a8a;" : "";
+        return `
+          <div class="bb-note-card">
+            <div class="bb-note-quote" style="background:${quoteBg};${borderBottom}">"${m.textContent}"</div>
+            <textarea placeholder="Add note..." oninput="updateNoteFromDrawer('${id}', this.value)">${note}</textarea>
+            <div class="bb-note-card-actions">
+              <button type="button" class="bb-pill-btn" onclick="jumpToHighlight('${id}')">Jump to text</button>
+              <button type="button" class="bb-bar-icon-btn delete" onclick="deleteHighlightById('${id}')">Unhighlight</button>
+            </div>
+          </div>
+        `;
+      }).join("");
     }
 
-    // Custom Prompt Editor
+    function updateNoteFromDrawer(id, text) {
+      const mark = leftPane.querySelector(`mark.bb-hl[data-id="${id}"]`);
+      if (!mark) return;
+      const trimmed = text.trim();
+      if (trimmed) {
+        mark.setAttribute("data-note", trimmed);
+        mark.classList.add("has-note");
+        mark.title = "Note: " + trimmed;
+      } else {
+        mark.removeAttribute("data-note");
+        mark.classList.remove("has-note");
+        mark.removeAttribute("title");
+      }
+    }
+
+    function jumpToHighlight(id) {
+      const mark = leftPane.querySelector(`mark.bb-hl[data-id="${id}"]`);
+      if (!mark) return;
+      mark.scrollIntoView({ behavior: "smooth", block: "center" });
+      mark.style.outline = "2px solid #1a56db";
+      setTimeout(() => { mark.style.outline = "none"; }, 1200);
+    }
+
+    function deleteHighlightById(id) {
+      const mark = leftPane.querySelector(`mark.bb-hl[data-id="${id}"]`);
+      if (mark) unwrapMarkElement(mark);
+      hideAnnotationControls();
+      syncHighlightsUI();
+    }
+
+    function clearAllHighlights() {
+      Array.from(leftPane.querySelectorAll("mark.bb-hl")).forEach(m => unwrapMarkElement(m));
+      hideAnnotationControls();
+      syncHighlightsUI();
+      showToast("All highlights cleared.");
+    }
+
+    // --- CUSTOM PROMPT EDITOR ---
     function openEditPrompt() {
       document.getElementById("customContextInput").value = document.getElementById("promptContextDisplay").textContent.trim();
       const currentParas = Array.from(document.querySelectorAll("#passageDisplay p")).map(p => p.textContent.trim()).join("\n\n");
@@ -680,7 +1015,7 @@
       showToast("Restored Beecher prompt.");
     }
 
-    // Resizable Split Pane
+    // --- RESIZABLE SPLIT PANE ---
     const resizer = document.getElementById("resizer");
     const workspace = document.getElementById("workspace");
     let resizing = false;
@@ -694,7 +1029,7 @@
     });
     window.addEventListener("mouseup", function () { resizing = false; });
 
-    // Other Controls
+    // --- OTHER CONTROLS ---
     function toggleFlag() {
       const btn = document.getElementById("markReviewBtn");
       const flagged = btn.classList.toggle("flagged");
@@ -716,13 +1051,6 @@
       document.documentElement.style.setProperty("--passage-size", sizes[sizeIdx].px);
       essayEditor.style.fontSize = sizes[sizeIdx].px;
       document.getElementById("fontSizeCycleBtn").textContent = "Text Size: " + sizes[sizeIdx].label;
-    }
-
-    function clearHighlights() {
-      const ctx = document.getElementById("promptContextDisplay").textContent.trim();
-      const pas = Array.from(document.querySelectorAll("#passageDisplay p")).map(p => p.textContent.trim()).join("\n\n");
-      renderPromptHTML(ctx, pas);
-      showToast("Highlights cleared.");
     }
 
     function clearEssay() {
