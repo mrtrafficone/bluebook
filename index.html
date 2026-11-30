@@ -3,29 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bluebook — AP English Language and Composition Practice</title>
+  <title>Bluebook — AP English Language and Composition</title>
   <style>
     :root {
-      --bb-navy: #142238;
-      --bb-header-bg: #ffffff;
-      --bb-subbar-bg: #f4f6f9;
       --bb-border: #d0d7de;
+      --bb-subbar: #f4f6f9;
       --bb-blue: #1a56db;
       --bb-blue-hover: #1342ad;
-      --bb-text: #111827;
-      --bb-muted: #4b5563;
+      --bb-text: #0f172a;
+      --bb-muted: #475569;
       --bb-yellow: #fef08a;
       --bb-pink: #fbcfe8;
       --bb-cyan: #bae6fd;
-      --passage-font-size: 16px;
-      --passage-line-height: 1.7;
+      --passage-size: 16px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -35,27 +28,20 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      user-select: none;
     }
 
-    /* Dashed Bluebook Top Accent Line */
+    /* Bluebook Top Dashed Accent */
     .bb-top-stripe {
       height: 4px;
-      background: repeating-linear-gradient(
-        90deg,
-        #1e3a8a 0px,
-        #1e3a8a 18px,
-        #ffffff 18px,
-        #ffffff 24px
-      );
+      background: repeating-linear-gradient(90deg, #1e3a8a 0px, #1e3a8a 18px, #ffffff 18px, #ffffff 24px);
       border-bottom: 1px solid #cbd5e1;
       flex-shrink: 0;
     }
 
-    /* Main Top Header */
+    /* Main Header */
     header.bb-header {
       height: 64px;
-      background: var(--bb-header-bg);
+      background: #ffffff;
       border-bottom: 1px solid var(--bb-border);
       display: grid;
       grid-template-columns: 1fr auto 1fr;
@@ -64,624 +50,246 @@
       flex-shrink: 0;
     }
 
-    .bb-section-info {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .bb-section-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: #0f172a;
-      letter-spacing: -0.01em;
-    }
+    .bb-section-title { font-size: 15px; font-weight: 700; color: #0f172a; }
 
     .bb-directions-btn {
-      background: none;
-      border: none;
-      color: var(--bb-muted);
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      width: fit-content;
-      padding: 2px 0;
+      background: none; border: none; color: var(--bb-muted);
+      font-size: 12.5px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 4px; margin-top: 2px;
     }
+    .bb-directions-btn:hover { color: var(--bb-blue); text-decoration: underline; }
 
-    .bb-directions-btn:hover {
-      color: var(--bb-blue);
-      text-decoration: underline;
-    }
-
-    /* Center Countdown Clock */
-    .bb-timer-box {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-    }
-
+    /* Center Timer */
+    .bb-timer-box { display: flex; flex-direction: column; align-items: center; gap: 4px; }
     .bb-timer-display {
-      font-size: 22px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: 0.03em;
-      color: #0f172a;
-      line-height: 1;
+      font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums;
+      letter-spacing: 0.03em; line-height: 1;
     }
-
-    .bb-timer-display.warning {
-      color: #b45309;
-    }
-
-    .bb-timer-display.danger {
-      color: #dc2626;
-      animation: pulse 1s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.55; }
-    }
-
-    .bb-timer-controls {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
+    .bb-timer-display.warning { color: #b45309; }
+    .bb-timer-display.danger { color: #dc2626; }
+    .bb-timer-controls { display: flex; gap: 6px; }
     .bb-pill-btn {
-      background: #ffffff;
-      border: 1px solid #94a3b8;
-      border-radius: 999px;
-      padding: 2px 10px;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: #1e293b;
-      cursor: pointer;
-      transition: background 0.15s;
+      background: #ffffff; border: 1px solid #94a3b8; border-radius: 999px;
+      padding: 2px 10px; font-size: 11.5px; font-weight: 600; color: #1e293b; cursor: pointer;
     }
+    .bb-pill-btn:hover { background: #f1f5f9; }
 
-    .bb-pill-btn:hover {
-      background: #f1f5f9;
-    }
-
-    /* Right Tools Area */
-    .bb-tools {
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      gap: 14px;
-    }
-
+    /* Right Tools */
+    .bb-tools { display: flex; justify-content: flex-end; align-items: center; gap: 10px; }
     .bb-tool-btn {
-      background: none;
-      border: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      cursor: pointer;
-      color: #1e293b;
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 4px 8px;
-      border-radius: 6px;
+      background: none; border: none; display: flex; flex-direction: column;
+      align-items: center; gap: 3px; cursor: pointer; color: #1e293b;
+      font-size: 11.5px; font-weight: 600; padding: 4px 8px; border-radius: 6px;
     }
+    .bb-tool-btn:hover { background: #f1f5f9; color: var(--bb-blue); }
+    .bb-tool-btn svg { width: 18px; height: 18px; }
 
-    .bb-tool-btn:hover {
-      background: #f1f5f9;
-      color: var(--bb-blue);
-    }
-
-    .bb-tool-btn svg {
-      width: 18px;
-      height: 18px;
-    }
-
-    /* Sub-header Toolbar for Left & Right Panes */
+    /* Subheader */
     .bb-pane-headers {
-      height: 36px;
-      background: var(--bb-subbar-bg);
-      border-bottom: 1px solid var(--bb-border);
-      display: flex;
-      align-items: center;
-      flex-shrink: 0;
+      height: 38px; background: var(--bb-subbar); border-bottom: 1px solid var(--bb-border);
+      display: flex; align-items: center; flex-shrink: 0;
     }
-
     .bb-pane-head-left {
-      width: 50%;
-      padding: 0 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: #334155;
-      border-right: 1px solid var(--bb-border);
-      height: 100%;
+      width: 50%; padding: 0 18px; display: flex; align-items: center;
+      justify-content: space-between; font-size: 12.5px; font-weight: 600;
+      color: #334155; border-right: 1px solid var(--bb-border); height: 100%;
     }
-
     .bb-pane-head-right {
-      flex: 1;
-      padding: 0 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: #334155;
-      height: 100%;
+      flex: 1; padding: 0 18px; display: flex; align-items: center;
+      justify-content: space-between; font-size: 12.5px; font-weight: 600;
+      color: #334155; height: 100%;
     }
-
-    .bb-question-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
     .bb-q-num {
-      background: #0f172a;
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 3px;
+      background: #0f172a; color: #ffffff; font-size: 12px; font-weight: 700;
+      padding: 2px 8px; border-radius: 3px;
     }
-
     .bb-mark-review {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: none;
-      border: none;
-      font-size: 12px;
-      font-weight: 600;
-      color: #334155;
-      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px; background: none;
+      border: none; font-size: 12px; font-weight: 600; color: #334155; cursor: pointer;
     }
+    .bb-mark-review.flagged svg { fill: #dc2626; stroke: #dc2626; }
 
-    .bb-mark-review.flagged svg {
-      fill: #dc2626;
-      stroke: #dc2626;
+    .bb-inline-edit-btn {
+      background: #ffffff; border: 1px solid #cbd5e1; border-radius: 4px;
+      padding: 3px 9px; font-size: 11.5px; font-weight: 600; color: #1e3a8a; cursor: pointer;
     }
+    .bb-inline-edit-btn:hover { background: #eff6ff; border-color: #93c5fd; }
 
-    /* Main Split Screen Container */
-    .bb-workspace {
-      flex: 1;
-      display: flex;
-      overflow: hidden;
-      position: relative;
-    }
+    /* Split Workspace */
+    .bb-workspace { flex: 1; display: flex; overflow: hidden; position: relative; }
 
     .bb-left-pane {
-      width: 50%;
-      min-width: 300px;
-      max-width: 75%;
-      height: 100%;
-      overflow-y: auto;
-      padding: 28px 36px 60px 36px;
-      background: #ffffff;
-      user-select: text;
+      width: 50%; min-width: 300px; max-width: 75%; height: 100%; overflow-y: auto;
+      padding: 24px 34px 60px 34px; background: #ffffff;
       font-family: Georgia, "Times New Roman", Times, serif;
-      font-size: var(--passage-font-size);
-      line-height: var(--passage-line-height);
+      font-size: var(--passage-size); line-height: 1.7;
     }
 
     .bb-prompt-context {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 14.5px;
-      line-height: 1.55;
-      color: #1e293b;
-      background: #f8fafc;
-      border-left: 3px solid #1e3a8a;
-      padding: 14px 16px;
-      margin-bottom: 22px;
-      border-radius: 0 4px 4px 0;
+      font-size: 14.5px; line-height: 1.55; color: #1e293b;
+      background: #f8fafc; border-left: 3px solid #1e3a8a;
+      padding: 14px 16px; margin-bottom: 18px; border-radius: 0 4px 4px 0;
     }
 
     .bb-prompt-bullets {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 14px;
-      line-height: 1.5;
-      color: #1e293b;
-      margin-bottom: 22px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid #e2e8f0;
+      font-size: 14px; line-height: 1.5; color: #1e293b;
+      margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid #e2e8f0;
     }
+    .bb-prompt-bullets ul { margin-top: 6px; padding-left: 22px; }
+    .bb-prompt-bullets li { margin-bottom: 4px; }
 
-    .bb-prompt-bullets ul {
-      margin-top: 6px;
-      padding-left: 22px;
-    }
+    .bb-passage-body p { margin-bottom: 18px; text-indent: 2em; }
 
-    .bb-prompt-bullets li {
-      margin-bottom: 4px;
-    }
-
-    .bb-passage-body p {
-      margin-bottom: 18px;
-      text-indent: 2em;
-    }
-
-    .bb-passage-body p.no-indent {
-      text-indent: 0;
-    }
-
-    /* Highlights */
+    /* Highlights & Notes */
     mark.hl-yellow { background-color: var(--bb-yellow); padding: 1px 0; border-radius: 2px; }
     mark.hl-pink { background-color: var(--bb-pink); padding: 1px 0; border-radius: 2px; }
     mark.hl-cyan { background-color: var(--bb-cyan); padding: 1px 0; border-radius: 2px; }
-    mark[data-note] {
-      border-bottom: 2px solid #0f172a;
-      cursor: pointer;
-    }
+    mark[data-note] { border-bottom: 2px solid #0f172a; cursor: pointer; }
 
-    /* Draggable Center Divider */
+    /* Resizer */
     .bb-resizer {
-      width: 8px;
-      background: #e2e8f0;
-      border-left: 1px solid #cbd5e1;
-      border-right: 1px solid #cbd5e1;
-      cursor: col-resize;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      transition: background 0.15s;
+      width: 8px; background: #e2e8f0; border-left: 1px solid #cbd5e1;
+      border-right: 1px solid #cbd5e1; cursor: col-resize;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
+    .bb-resizer:hover { background: #cbd5e1; }
+    .bb-resizer-grip { width: 2px; height: 28px; background: #64748b; border-radius: 2px; }
 
-    .bb-resizer:hover, .bb-resizer.active {
-      background: #cbd5e1;
-    }
-
-    .bb-resizer-grip {
-      width: 2px;
-      height: 28px;
-      background: #64748b;
-      border-radius: 2px;
-    }
-
-    /* Right Essay Editor Pane */
-    .bb-right-pane {
-      flex: 1;
-      min-width: 300px;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      background: #ffffff;
-    }
-
+    /* Right Editor */
+    .bb-right-pane { flex: 1; min-width: 300px; height: 100%; display: flex; flex-direction: column; }
     .bb-editor-bar {
-      height: 36px;
-      border-bottom: 1px solid #e2e8f0;
-      padding: 0 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: #fcfcfd;
-      font-size: 12px;
-      color: #475569;
-      flex-shrink: 0;
+      height: 36px; border-bottom: 1px solid #e2e8f0; padding: 0 18px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: #fcfcfd; font-size: 12px; color: #475569; flex-shrink: 0;
     }
-
-    .bb-editor-stats {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      font-variant-numeric: tabular-nums;
-    }
-
     .bb-textarea {
-      flex: 1;
-      width: 100%;
-      border: none;
-      outline: none;
-      resize: none;
-      padding: 24px 30px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      font-size: 16px;
-      line-height: 1.75;
-      color: #0f172a;
-      background: #ffffff;
-      user-select: text;
+      flex: 1; width: 100%; border: none; outline: none; resize: none;
+      padding: 24px 30px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 16px; line-height: 1.75; color: #0f172a; background: #ffffff;
     }
 
-    .bb-textarea::placeholder {
-      color: #94a3b8;
-    }
-
-    /* Bottom Footer Bar */
+    /* Footer */
     footer.bb-footer {
-      height: 54px;
-      background: #ffffff;
-      border-top: 1px solid var(--bb-border);
-      padding: 0 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-shrink: 0;
+      height: 54px; background: #ffffff; border-top: 1px solid var(--bb-border);
+      padding: 0 20px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;
     }
-
-    .bb-student-name {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: #0f172a;
-    }
-
+    .bb-student-name { font-size: 13.5px; font-weight: 700; }
     .bb-q-pill {
-      background: #0f172a;
-      color: #ffffff;
-      border: none;
-      border-radius: 6px;
-      padding: 6px 14px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: default;
+      background: #0f172a; color: #ffffff; border: none; border-radius: 6px;
+      padding: 6px 14px; font-size: 13px; font-weight: 600;
     }
-
-    .bb-footer-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
+    .bb-footer-actions { display: flex; gap: 10px; }
     .bb-btn-secondary {
-      background: #ffffff;
-      border: 1px solid #94a3b8;
-      color: #0f172a;
-      border-radius: 999px;
-      padding: 7px 16px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
+      background: #ffffff; border: 1px solid #94a3b8; color: #0f172a;
+      border-radius: 999px; padding: 7px 16px; font-size: 13px; font-weight: 600; cursor: pointer;
     }
-
-    .bb-btn-secondary:hover {
-      background: #f1f5f9;
-    }
-
+    .bb-btn-secondary:hover { background: #f1f5f9; }
     .bb-btn-primary {
-      background: var(--bb-blue);
-      border: none;
-      color: #ffffff;
-      border-radius: 999px;
-      padding: 8px 20px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
+      background: var(--bb-blue); border: none; color: #ffffff;
+      border-radius: 999px; padding: 8px 20px; font-size: 13px; font-weight: 600; cursor: pointer;
     }
+    .bb-btn-primary:hover { background: var(--bb-blue-hover); }
 
-    .bb-btn-primary:hover {
-      background: var(--bb-blue-hover);
-    }
-
-    /* Floating Highlight Popover */
+    /* Highlight Floating Bar */
     #highlightPopover {
-      position: fixed;
-      display: none;
-      background: #1e293b;
-      color: #ffffff;
-      padding: 6px 8px;
-      border-radius: 8px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-      z-index: 1000;
-      align-items: center;
-      gap: 6px;
+      position: fixed; display: none; background: #1e293b; color: #ffffff;
+      padding: 6px 8px; border-radius: 8px; box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      z-index: 1000; align-items: center; gap: 6px;
     }
-
-    .hl-swatch {
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      border: 2px solid #ffffff;
-      cursor: pointer;
-    }
-
+    .hl-swatch { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #ffffff; cursor: pointer; }
     .hl-swatch.yellow { background: var(--bb-yellow); }
     .hl-swatch.pink { background: var(--bb-pink); }
     .hl-swatch.cyan { background: var(--bb-cyan); }
-
     .hl-action {
-      background: #334155;
-      color: #ffffff;
-      border: none;
-      border-radius: 4px;
-      padding: 3px 8px;
-      font-size: 11.5px;
-      font-weight: 600;
-      cursor: pointer;
+      background: #334155; color: #ffffff; border: none; border-radius: 4px;
+      padding: 3px 8px; font-size: 11.5px; font-weight: 600; cursor: pointer;
     }
-
-    .hl-action:hover {
-      background: #475569;
-    }
+    .hl-action:hover { background: #475569; }
 
     /* Modals */
     .bb-modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.45);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 2000;
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45);
+      display: none; align-items: center; justify-content: center; z-index: 2000;
     }
-
-    .bb-modal-backdrop.open {
-      display: flex;
-    }
-
+    .bb-modal-backdrop.open { display: flex; }
     .bb-modal {
-      background: #ffffff;
-      width: 640px;
-      max-width: 92vw;
-      max-height: 85vh;
-      border-radius: 10px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
+      background: #ffffff; width: 640px; max-width: 92vw; max-height: 85vh;
+      border-radius: 10px; box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      display: flex; flex-direction: column; overflow: hidden;
     }
-
     .bb-modal-header {
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--bb-border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-weight: 700;
-      font-size: 16px;
+      padding: 16px 20px; border-bottom: 1px solid var(--bb-border);
+      display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 16px;
     }
-
-    .bb-modal-close {
-      background: none;
-      border: none;
-      font-size: 20px;
-      cursor: pointer;
-      color: #64748b;
-    }
-
-    .bb-modal-body {
-      padding: 20px;
-      overflow-y: auto;
-      font-size: 14px;
-      line-height: 1.6;
-      user-select: text;
-    }
-
+    .bb-modal-close { background: none; border: none; font-size: 22px; cursor: pointer; color: #64748b; }
+    .bb-modal-body { padding: 20px; overflow-y: auto; font-size: 14px; line-height: 1.6; }
     .bb-modal-footer {
-      padding: 12px 20px;
-      border-top: 1px solid var(--bb-border);
-      display: flex;
-      justify-content: flex-end;
-      gap: 10px;
-      background: #f8fafc;
+      padding: 12px 20px; border-top: 1px solid var(--bb-border);
+      display: flex; justify-content: flex-end; gap: 10px; background: #f8fafc;
     }
-
-    .bb-field-group {
-      margin-bottom: 14px;
-    }
-
-    .bb-field-group label {
-      display: block;
-      font-weight: 600;
-      margin-bottom: 5px;
-      font-size: 13px;
-    }
-
+    .bb-field-group { margin-bottom: 14px; }
+    .bb-field-group label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 13px; }
     .bb-field-group textarea {
-      width: 100%;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      padding: 10px;
-      font-family: inherit;
-      font-size: 13.5px;
-      line-height: 1.5;
+      width: 100%; border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px;
+      font-family: inherit; font-size: 13.5px; line-height: 1.5;
     }
 
-    /* Dropdown Menu for "More" */
-    .bb-dropdown {
-      position: relative;
-    }
-
+    /* Dropdown */
+    .bb-dropdown { position: relative; }
     .bb-dropdown-menu {
-      position: absolute;
-      right: 0;
-      top: 48px;
-      width: 230px;
-      background: #ffffff;
-      border: 1px solid var(--bb-border);
-      border-radius: 8px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-      display: none;
-      flex-direction: column;
-      padding: 6px 0;
-      z-index: 1500;
+      position: absolute; right: 0; top: 48px; width: 220px; background: #ffffff;
+      border: 1px solid var(--bb-border); border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15); display: none; flex-direction: column; padding: 6px 0; z-index: 1500;
     }
-
-    .bb-dropdown-menu.open {
-      display: flex;
-    }
-
+    .bb-dropdown-menu.open { display: flex; }
     .bb-dropdown-item {
-      background: none;
-      border: none;
-      text-align: left;
-      padding: 9px 16px;
-      font-size: 13px;
-      color: #0f172a;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      background: none; border: none; text-align: left; padding: 9px 16px;
+      font-size: 13px; color: #0f172a; cursor: pointer;
     }
+    .bb-dropdown-item:hover { background: #f1f5f9; }
 
-    .bb-dropdown-item:hover {
-      background: #f1f5f9;
-    }
-
-    /* Toast Notification */
+    /* Toast */
     #toast {
-      position: fixed;
-      bottom: 70px;
-      right: 24px;
-      background: #0f172a;
-      color: #ffffff;
-      padding: 10px 18px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s;
-      z-index: 3000;
+      position: fixed; bottom: 70px; right: 24px; background: #0f172a; color: #ffffff;
+      padding: 10px 18px; border-radius: 8px; font-size: 13px; font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25); opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 3000;
     }
-
-    #toast.show {
-      opacity: 1;
-    }
+    #toast.show { opacity: 1; }
   </style>
 </head>
 <body>
 
   <div class="bb-top-stripe"></div>
 
-  <!-- Top Header -->
+  <!-- Header -->
   <header class="bb-header">
-    <div class="bb-section-info">
+    <div>
       <div class="bb-section-title">Section II: Free Response — Question 2 (Rhetorical Analysis)</div>
-      <button class="bb-directions-btn" id="openDirectionsBtn">
-        <span>Directions</span>
-        <span>▾</span>
-      </button>
+      <button type="button" class="bb-directions-btn" onclick="openModal('directionsModal')">Directions ▾</button>
     </div>
 
     <!-- Center Timer -->
     <div class="bb-timer-box">
       <div class="bb-timer-display" id="timerDisplay">40:00</div>
       <div class="bb-timer-controls">
-        <button class="bb-pill-btn" id="toggleTimerVisBtn">Hide</button>
-        <button class="bb-pill-btn" id="pauseTimerBtn">Pause</button>
-        <button class="bb-pill-btn" id="resetTimerBtn">Reset</button>
+        <button type="button" class="bb-pill-btn" id="toggleVisBtn" onclick="toggleTimerVis()">Hide</button>
+        <button type="button" class="bb-pill-btn" id="pauseBtn" onclick="toggleTimerPause()">Pause</button>
+        <button type="button" class="bb-pill-btn" onclick="resetTimer()">Reset</button>
       </div>
     </div>
 
     <!-- Right Tools -->
     <div class="bb-tools">
-      <button class="bb-tool-btn" id="openNotesBtn" title="View Highlights & Notes">
+      <button type="button" class="bb-tool-btn" onclick="openNotesModal()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
         </svg>
         <span>Highlights & Notes</span>
       </button>
 
-      <button class="bb-tool-btn" id="openRubricBtn" title="AP Scoring Guidelines">
+      <button type="button" class="bb-tool-btn" onclick="openModal('rubricModal')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
         </svg>
@@ -689,32 +297,32 @@
       </button>
 
       <div class="bb-dropdown">
-        <button class="bb-tool-btn" id="moreMenuBtn">
+        <button type="button" class="bb-tool-btn" onclick="toggleMoreMenu(event)">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/>
           </svg>
           <span>More</span>
         </button>
         <div class="bb-dropdown-menu" id="moreDropdown">
-          <button class="bb-dropdown-item" id="editPromptMenuBtn">Edit / Paste Custom Prompt</button>
-          <button class="bb-dropdown-item" id="fontSizeCycleBtn">Text Size: Normal</button>
-          <button class="bb-dropdown-item" id="clearHighlightsBtn">Clear All Highlights</button>
-          <button class="bb-dropdown-item" id="clearEssayBtn" style="color:#dc2626;">Clear Essay Draft</button>
+          <button type="button" class="bb-dropdown-item" onclick="openEditPrompt()">Edit / Paste Custom Prompt</button>
+          <button type="button" class="bb-dropdown-item" id="fontSizeCycleBtn" onclick="cycleFontSize()">Text Size: Normal</button>
+          <button type="button" class="bb-dropdown-item" onclick="clearHighlights()">Clear All Highlights</button>
+          <button type="button" class="bb-dropdown-item" onclick="clearEssay()" style="color:#dc2626;">Clear Essay Draft</button>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- Sub-header Bar -->
-  <div class="bb-pane-headers" id="paneHeaders">
+  <!-- Subheader -->
+  <div class="bb-pane-headers">
     <div class="bb-pane-head-left" id="leftHead">
       <span>Passage & Prompt (Select text to highlight)</span>
-      <span style="font-size:11.5px; color:#64748b;">Suggested time: 40 minutes</span>
+      <button type="button" class="bb-inline-edit-btn" onclick="openEditPrompt()">✎ Edit Prompt</button>
     </div>
     <div class="bb-pane-head-right">
-      <div class="bb-question-badge">
+      <div style="display:flex; align-items:center; gap:8px;">
         <span class="bb-q-num">2</span>
-        <button class="bb-mark-review" id="markReviewBtn">
+        <button type="button" class="bb-mark-review" id="markReviewBtn" onclick="toggleFlag()">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
           </svg>
@@ -725,11 +333,12 @@
     </div>
   </div>
 
-  <!-- Main Workspace -->
+  <!-- Workspace -->
   <main class="bb-workspace" id="workspace">
-    <!-- Left Passage Pane -->
+    <!-- Left Passage Pane (Pre-populated in HTML so it never renders blank) -->
     <section class="bb-left-pane" id="leftPane">
-      <div class="bb-prompt-context" id="promptContextDisplay"></div>
+      <div class="bb-prompt-context" id="promptContextDisplay">On April 14, 1865—just days after the surrender of Confederate General Robert E. Lee effectively ended the American Civil War—Reverend Henry Ward Beecher, a prominent Northern abolitionist and minister, delivered a speech at Fort Sumter, South Carolina, where the first shots of the war had been fired four years earlier. Read the passage carefully. Write an essay that analyzes the rhetorical choices Beecher makes to convey his message about the meaning of the Union victory and the path forward for the nation.</div>
+
       <div class="bb-prompt-bullets">
         In your response you should do the following:
         <ul>
@@ -739,10 +348,15 @@
           <li>Use appropriate grammar and punctuation in communicating your argument.</li>
         </ul>
       </div>
-      <div class="bb-passage-body" id="passageDisplay"></div>
+
+      <div class="bb-passage-body" id="passageDisplay">
+        <p>On this solemn and joyful day, we again lift to the breeze our fathers' flag, now, again, the banner of the United States, with the fervent prayer that God would crown it with honor, protect it from treason, and send it down to our children with all the blessings of civilization, liberty, and religion. Terrible in battle, may it be beneficent in peace. Happily, no bird or beast of prey has been inscribed upon it. The stars that redeem the night from darkness, and the beams of red light that beautify the morning, have been united upon its folds. As long as the sun endures, or the stars, may it wave over a nation neither enslaved nor enslaving!</p>
+        <p>Once, and but once, has treason dishonored it. In that insane hour when the guiltiest and bloodiest rebellion of all time hurled their fires upon this fort, you, sir [turning to General Robert Anderson], and a small heroic band, stood within these now crumbled walls, and did gallant and just battle for the honor and defense of the nation's banner. In that cope of fire, this glorious flag still peacefully endured; and, when at length it was borne down to the earth, it was not in dishonor, nor by the hands of traitors, but by your own hands, folded reverently, and borne away to await the day of its resurrection.</p>
+        <p>That day has come. The war is ended. Rebellion is dead. And now, before the whole world, we are to prove whether a free republic can be as strong in peace as it was invincible in war. Let no man think that our work is done because the cannon are silent. The sword has cleared the ground; it is for the plowshare of justice and the seed of mercy to bring forth the harvest. We do not come here to trample upon a fallen foe, nor to gloat over the ruins of a misguided people. Those who fought against us were our brothers, blinded by a fatal delusion. Yet while we extend the hand of fellowship to the repentant, we must plant the pillars of freedom so deep in the soil of this restored Union that no future tempest of ambition or tyranny can ever shake them again.</p>
+      </div>
     </section>
 
-    <!-- Draggable Split Handle -->
+    <!-- Draggable Divider -->
     <div class="bb-resizer" id="resizer" title="Drag to resize panes">
       <div class="bb-resizer-grip"></div>
     </div>
@@ -751,7 +365,7 @@
     <section class="bb-right-pane">
       <div class="bb-editor-bar">
         <span>Your Response</span>
-        <div class="bb-editor-stats">
+        <div style="display:flex; gap:12px; font-variant-numeric:tabular-nums;">
           <span id="wordCountDisplay">0 words</span>
           <span>•</span>
           <span id="saveStatus">Saved locally</span>
@@ -774,17 +388,17 @@
     <div class="bb-student-name">AP English Language & Composition</div>
     <div class="bb-q-pill">Question 2 of 3</div>
     <div class="bb-footer-actions">
-      <button class="bb-btn-secondary" id="downloadTxtBtn">Download .TXT</button>
-      <button class="bb-btn-primary" id="copyEssayBtn">Copy Essay for FRQuick</button>
+      <button type="button" class="bb-btn-secondary" onclick="downloadTxt()">Download .TXT</button>
+      <button type="button" class="bb-btn-primary" onclick="copyEssay()">Copy Essay for FRQuick</button>
     </div>
   </footer>
 
-  <!-- Selection Highlight Popover -->
+  <!-- Highlight Popover -->
   <div id="highlightPopover">
-    <button class="hl-swatch yellow" data-color="yellow" title="Highlight Yellow"></button>
-    <button class="hl-swatch pink" data-color="pink" title="Highlight Pink"></button>
-    <button class="hl-swatch cyan" data-color="cyan" title="Highlight Blue"></button>
-    <button class="hl-action" id="addNoteBtn">+ Note</button>
+    <button type="button" class="hl-swatch yellow" onclick="applyHighlight('yellow')" title="Highlight Yellow"></button>
+    <button type="button" class="hl-swatch pink" onclick="applyHighlight('pink')" title="Highlight Pink"></button>
+    <button type="button" class="hl-swatch cyan" onclick="applyHighlight('cyan')" title="Highlight Blue"></button>
+    <button type="button" class="hl-action" onclick="addMarginNote()">+ Note</button>
   </div>
 
   <!-- Directions Modal -->
@@ -792,11 +406,366 @@
     <div class="bb-modal">
       <div class="bb-modal-header">
         <span>Section II: Free-Response Directions</span>
-        <button class="bb-modal-close" data-close="directionsModal">×</button>
+        <button type="button" class="bb-modal-close" onclick="closeModal('directionsModal')">×</button>
       </div>
       <div class="bb-modal-body">
-        <p style="margin-bottom:12px;">
-          Question 2 is a rhetorical analysis question. The suggested writing time for this question is <strong>40 minutes</strong>.
-        </p>
-        <p style="margin-bottom:12px;">
-          Read the prompt and passage carefully. You
+        <p style="margin-bottom:12px;">Question 2 is a rhetorical analysis question. The suggested writing time for this question is <strong>40 minutes</strong>.</p>
+        <p style="margin-bottom:12px;">Select any text in the passage on the left to highlight it in Yellow, Pink, or Blue, or attach a margin note. Spellcheck and grammar suggestions are disabled to mirror Bluebook.</p>
+        <p>Click <strong>Copy Essay for FRQuick</strong> in the bottom right corner when finished.</p>
+      </div>
+      <div class="bb-modal-footer">
+        <button type="button" class="bb-btn-primary" onclick="closeModal('directionsModal')">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rubric Modal -->
+  <div class="bb-modal-backdrop" id="rubricModal">
+    <div class="bb-modal">
+      <div class="bb-modal-header">
+        <span>AP Lang Rhetorical Analysis Rubric (6 Points)</span>
+        <button type="button" class="bb-modal-close" onclick="closeModal('rubricModal')">×</button>
+      </div>
+      <div class="bb-modal-body">
+        <p style="margin-bottom:10px;"><strong>Row A: Thesis (0–1 pt)</strong><br>Responds to the prompt with a defensible thesis that analyzes the writer’s rhetorical choices (not merely summarizing or listing devices without purpose).</p>
+        <p style="margin-bottom:10px;"><strong>Row B: Evidence & Commentary (0–4 pts)</strong><br>• <strong>4 pts:</strong> Specific evidence supports all claims in a line of reasoning; commentary consistently explains how the evidence supports the line of reasoning AND explains how multiple rhetorical choices contribute to the writer's argument, purpose, or message.<br>• <strong>3 pts:</strong> Specific evidence + consistent commentary supporting a line of reasoning.</p>
+        <p><strong>Row C: Sophistication (0–1 pt)</strong><br>Demonstrates sophistication of thought or a complex understanding of the rhetorical situation (examining tensions/complexities, broader contextual significance, or vivid, persuasive prose).</p>
+      </div>
+      <div class="bb-modal-footer">
+        <button type="button" class="bb-btn-primary" onclick="closeModal('rubricModal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Highlights & Notes Modal -->
+  <div class="bb-modal-backdrop" id="notesModal">
+    <div class="bb-modal">
+      <div class="bb-modal-header">
+        <span>Highlights & Margin Notes</span>
+        <button type="button" class="bb-modal-close" onclick="closeModal('notesModal')">×</button>
+      </div>
+      <div class="bb-modal-body" id="notesListContainer"></div>
+      <div class="bb-modal-footer">
+        <button type="button" class="bb-btn-primary" onclick="closeModal('notesModal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Prompt Modal -->
+  <div class="bb-modal-backdrop" id="editPromptModal">
+    <div class="bb-modal">
+      <div class="bb-modal-header">
+        <span>Customize Rhetorical Analysis Prompt</span>
+        <button type="button" class="bb-modal-close" onclick="closeModal('editPromptModal')">×</button>
+      </div>
+      <div class="bb-modal-body">
+        <div class="bb-field-group">
+          <label for="customContextInput">Prompt Context & Task:</label>
+          <textarea id="customContextInput" rows="4"></textarea>
+        </div>
+        <div class="bb-field-group">
+          <label for="customPassageInput">Passage Text (separate paragraphs with a blank line):</label>
+          <textarea id="customPassageInput" rows="9"></textarea>
+        </div>
+      </div>
+      <div class="bb-modal-footer">
+        <button type="button" class="bb-btn-secondary" onclick="restoreDefaultPrompt()">Restore Beecher Prompt</button>
+        <button type="button" class="bb-btn-primary" onclick="saveCustomPrompt()">Load into Bluebook</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast">Copied!</div>
+
+  <script>
+    const DEFAULT_CONTEXT = document.getElementById("promptContextDisplay").textContent.trim();
+    const DEFAULT_PASSAGE = Array.from(document.querySelectorAll("#passageDisplay p"))
+      .map(p => p.textContent.trim())
+      .join("\n\n");
+
+    const leftPane = document.getElementById("leftPane");
+    const leftHead = document.getElementById("leftHead");
+    const essayEditor = document.getElementById("essayEditor");
+    const wordCountDisplay = document.getElementById("wordCountDisplay");
+    const popover = document.getElementById("highlightPopover");
+    let savedRange = null;
+
+    // Load saved state if present
+    try {
+      const savedCtx = localStorage.getItem("bb_prompt_context");
+      const savedPas = localStorage.getItem("bb_prompt_passage");
+      if (savedCtx && savedPas) {
+        renderPromptHTML(savedCtx, savedPas);
+      }
+      const savedDraft = localStorage.getItem("bb_essay_draft");
+      if (savedDraft) {
+        essayEditor.value = savedDraft;
+        updateWordCount();
+      }
+    } catch (e) {}
+
+    function renderPromptHTML(ctx, pas) {
+      document.getElementById("promptContextDisplay").textContent = ctx;
+      const paras = pas.split(/\n\s*\n/).filter(p => p.trim().length > 0);
+      document.getElementById("passageDisplay").innerHTML = paras
+        .map(p => `<p>${p.trim().replace(/\n/g, " ")}</p>`)
+        .join("");
+    }
+
+    // Word count & auto-save
+    function updateWordCount() {
+      const txt = essayEditor.value.trim();
+      const count = txt ? txt.split(/\s+/).length : 0;
+      wordCountDisplay.textContent = count + (count === 1 ? " word" : " words");
+    }
+
+    essayEditor.addEventListener("input", function () {
+      updateWordCount();
+      try { localStorage.setItem("bb_essay_draft", essayEditor.value); } catch (e) {}
+    });
+
+    essayEditor.addEventListener("keydown", function (e) {
+      if (e.key === "Tab") {
+        e.preventDefault();
+        const s = essayEditor.selectionStart;
+        const end = essayEditor.selectionEnd;
+        essayEditor.value = essayEditor.value.substring(0, s) + "    " + essayEditor.value.substring(end);
+        essayEditor.selectionStart = essayEditor.selectionEnd = s + 4;
+      }
+    });
+
+    // Live 40:00 Countdown Timer
+    let totalSeconds = 40 * 60;
+    let timerRunning = true;
+    let timerHidden = false;
+    const timerDisplay = document.getElementById("timerDisplay");
+
+    function renderTimer() {
+      if (timerHidden) {
+        timerDisplay.textContent = "--:--";
+        timerDisplay.className = "bb-timer-display";
+        return;
+      }
+      const m = Math.floor(totalSeconds / 60);
+      const s = totalSeconds % 60;
+      timerDisplay.textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+      timerDisplay.className = "bb-timer-display" + (totalSeconds <= 60 ? " danger" : totalSeconds <= 300 ? " warning" : "");
+    }
+
+    setInterval(function () {
+      if (timerRunning && totalSeconds > 0) {
+        totalSeconds--;
+        renderTimer();
+        if (totalSeconds === 0) showToast("Time is up! Click Copy Essay for FRQuick.");
+      }
+    }, 1000);
+
+    function toggleTimerVis() {
+      timerHidden = !timerHidden;
+      document.getElementById("toggleVisBtn").textContent = timerHidden ? "Show" : "Hide";
+      renderTimer();
+    }
+
+    function toggleTimerPause() {
+      timerRunning = !timerRunning;
+      document.getElementById("pauseBtn").textContent = timerRunning ? "Pause" : "Resume";
+    }
+
+    function resetTimer() {
+      totalSeconds = 40 * 60;
+      timerRunning = true;
+      document.getElementById("pauseBtn").textContent = "Pause";
+      renderTimer();
+    }
+
+    // Highlight + Margin Note Popover
+    leftPane.addEventListener("mouseup", function () {
+      const sel = window.getSelection();
+      if (!sel || sel.isCollapsed || !sel.toString().trim()) {
+        popover.style.display = "none";
+        return;
+      }
+      const range = sel.getRangeAt(0);
+      if (!leftPane.contains(range.commonAncestorContainer)) {
+        popover.style.display = "none";
+        return;
+      }
+      savedRange = range.cloneRange();
+      const rect = range.getBoundingClientRect();
+      popover.style.display = "flex";
+      popover.style.top = Math.max(10, rect.top - 42) + "px";
+      popover.style.left = Math.max(10, rect.left + rect.width / 2 - 70) + "px";
+    });
+
+    function applyHighlight(color, noteText) {
+      if (!savedRange) return;
+      const mark = document.createElement("mark");
+      mark.className = "hl-" + color;
+      if (noteText) {
+        mark.setAttribute("data-note", noteText);
+        mark.title = "Note: " + noteText;
+      }
+      try {
+        savedRange.surroundContents(mark);
+      } catch (err) {
+        const frag = savedRange.extractContents();
+        mark.appendChild(frag);
+        savedRange.insertNode(mark);
+      }
+      window.getSelection().removeAllRanges();
+      popover.style.display = "none";
+      savedRange = null;
+    }
+
+    function addMarginNote() {
+      const note = prompt("Enter a note for this highlighted text:");
+      if (note && note.trim()) {
+        applyHighlight("yellow", note.trim());
+        showToast("Highlight & note saved.");
+      } else {
+        popover.style.display = "none";
+      }
+    }
+
+    function openNotesModal() {
+      const marks = leftPane.querySelectorAll("mark");
+      const box = document.getElementById("notesListContainer");
+      if (marks.length === 0) {
+        box.innerHTML = '<p style="color:#64748b;">No highlights or notes yet. Select any text in the passage on the left to highlight it or add a note.</p>';
+      } else {
+        box.innerHTML = Array.from(marks).map(function (m, i) {
+          const note = m.getAttribute("data-note");
+          return '<div style="padding:10px;border:1px solid #e2e8f0;border-radius:6px;margin-bottom:10px;">' +
+            '<div style="font-size:12px;color:#64748b;margin-bottom:4px;">Highlight #' + (i + 1) + '</div>' +
+            '<div style="font-family:Georgia,serif;background:#fef9c3;padding:4px 6px;border-radius:3px;">"' + m.textContent + '"</div>' +
+            (note ? '<div style="margin-top:6px;font-weight:600;color:#0f172a;">Note: ' + note + '</div>' : '') +
+            '</div>';
+        }).join("");
+      }
+      openModal("notesModal");
+    }
+
+    // Custom Prompt Editor
+    function openEditPrompt() {
+      document.getElementById("customContextInput").value = document.getElementById("promptContextDisplay").textContent.trim();
+      const currentParas = Array.from(document.querySelectorAll("#passageDisplay p")).map(p => p.textContent.trim()).join("\n\n");
+      document.getElementById("customPassageInput").value = currentParas;
+      openModal("editPromptModal");
+    }
+
+    function saveCustomPrompt() {
+      const ctx = document.getElementById("customContextInput").value.trim();
+      const pas = document.getElementById("customPassageInput").value.trim();
+      if (!ctx || !pas) {
+        showToast("Please enter both a prompt and a passage.");
+        return;
+      }
+      renderPromptHTML(ctx, pas);
+      try {
+        localStorage.setItem("bb_prompt_context", ctx);
+        localStorage.setItem("bb_prompt_passage", pas);
+      } catch (e) {}
+      closeModal("editPromptModal");
+      showToast("Custom prompt loaded!");
+    }
+
+    function restoreDefaultPrompt() {
+      renderPromptHTML(DEFAULT_CONTEXT, DEFAULT_PASSAGE);
+      try {
+        localStorage.removeItem("bb_prompt_context");
+        localStorage.removeItem("bb_prompt_passage");
+      } catch (e) {}
+      document.getElementById("customContextInput").value = DEFAULT_CONTEXT;
+      document.getElementById("customPassageInput").value = DEFAULT_PASSAGE;
+      showToast("Restored Beecher prompt.");
+    }
+
+    // Resizable Split Pane
+    const resizer = document.getElementById("resizer");
+    const workspace = document.getElementById("workspace");
+    let resizing = false;
+    resizer.addEventListener("mousedown", function () { resizing = true; });
+    window.addEventListener("mousemove", function (e) {
+      if (!resizing) return;
+      const rect = workspace.getBoundingClientRect();
+      const pct = Math.max(25, Math.min(75, ((e.clientX - rect.left) / rect.width) * 100));
+      leftPane.style.width = pct + "%";
+      leftHead.style.width = pct + "%";
+    });
+    window.addEventListener("mouseup", function () { resizing = false; });
+
+    // Other Controls
+    function toggleFlag() {
+      const btn = document.getElementById("markReviewBtn");
+      const flagged = btn.classList.toggle("flagged");
+      document.getElementById("markReviewText").textContent = flagged ? "Marked for Review" : "Mark for Review";
+    }
+
+    function toggleMoreMenu(e) {
+      e.stopPropagation();
+      document.getElementById("moreDropdown").classList.toggle("open");
+    }
+    window.addEventListener("click", function () {
+      document.getElementById("moreDropdown").classList.remove("open");
+    });
+
+    const sizes = [{ label: "Normal", px: "16px" }, { label: "Large", px: "18.5px" }, { label: "Extra Large", px: "21px" }];
+    let sizeIdx = 0;
+    function cycleFontSize() {
+      sizeIdx = (sizeIdx + 1) % sizes.length;
+      document.documentElement.style.setProperty("--passage-size", sizes[sizeIdx].px);
+      essayEditor.style.fontSize = sizes[sizeIdx].px;
+      document.getElementById("fontSizeCycleBtn").textContent = "Text Size: " + sizes[sizeIdx].label;
+    }
+
+    function clearHighlights() {
+      const ctx = document.getElementById("promptContextDisplay").textContent.trim();
+      const pas = Array.from(document.querySelectorAll("#passageDisplay p")).map(p => p.textContent.trim()).join("\n\n");
+      renderPromptHTML(ctx, pas);
+      showToast("Highlights cleared.");
+    }
+
+    function clearEssay() {
+      if (confirm("Clear your entire essay draft?")) {
+        essayEditor.value = "";
+        updateWordCount();
+        try { localStorage.removeItem("bb_essay_draft"); } catch (e) {}
+      }
+    }
+
+    function copyEssay() {
+      if (!essayEditor.value.trim()) {
+        showToast("Your essay box is empty!");
+        return;
+      }
+      navigator.clipboard.writeText(essayEditor.value).then(function () {
+        showToast("Essay copied! Paste directly into FRQuick.");
+      }).catch(function () {
+        essayEditor.select();
+        document.execCommand("copy");
+        showToast("Essay copied! Paste directly into FRQuick.");
+      });
+    }
+
+    function downloadTxt() {
+      const blob = new Blob([essayEditor.value], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "ap_lang_rhetorical_analysis.txt";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(function () { t.classList.remove("show"); }, 2600);
+    }
+  </script>
+</body>
+</html>
